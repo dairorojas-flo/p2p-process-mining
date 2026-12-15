@@ -1,0 +1,8 @@
+SELECT variant, count(*) AS cases
+FROM (
+  SELECT case_id, string_agg(activity, ' > ' ORDER BY event_timestamp) AS variant
+  FROM sap.v_event_log
+  GROUP BY case_id
+) t
+GROUP BY variant
+ORDER BY cases DESC;

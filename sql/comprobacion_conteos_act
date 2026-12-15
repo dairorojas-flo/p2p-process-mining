@@ -1,0 +1,14 @@
+SELECT
+    count(*)                                  AS cases,
+    count(*) FILTER (WHERE is_completed)      AS completed,
+    count(*) FILTER (WHERE is_rejected)       AS rejected,
+    count(*) FILTER (WHERE is_cancelled)      AS cancelled,
+    count(*) FILTER (WHERE is_open)           AS open,
+    count(*) FILTER (WHERE is_direct_po)      AS direct_po,
+    count(*) FILTER (WHERE has_rework)        AS rework,
+    count(*) FILTER (WHERE invoice_before_gr) AS invoice_before_gr,
+    count(*) FILTER (WHERE change_after_gr)   AS change_after_gr,
+    count(*) FILTER (WHERE has_double_approval) AS double_approval,
+    count(*) FILTER (WHERE has_partial_gr)    AS partial_gr,
+    count(*) FILTER (WHERE is_happy_path)     AS happy_path
+FROM sap.v_cases;

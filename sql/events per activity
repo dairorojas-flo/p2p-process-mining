@@ -1,0 +1,4 @@
+SELECT activity, count(*) AS events, count(DISTINCT case_id) AS cases
+FROM sap.v_event_log
+GROUP BY activity
+ORDER BY events DESC;
